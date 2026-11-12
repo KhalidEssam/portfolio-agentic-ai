@@ -41,7 +41,7 @@ export default function Founder() {
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <SectionHeader index="02" label="Founder" title="Building Rawaq" />
+        <SectionHeader index="02" label="Founder" title="Building Rwaq" />
 
         <AnimatedSection direction="scale">
           <div
@@ -75,7 +75,7 @@ export default function Founder() {
                 </span>
 
                 <h3 className="text-[28px] font-black text-white mb-2 tracking-tight">
-                  Rawaq
+                  Rwaq
                   <span
                     style={{
                       background: "linear-gradient(90deg,#a78bfa,#00ff88)",
@@ -194,7 +194,7 @@ export default function Founder() {
               </motion.div>
 
               <motion.a
-                href="https://rawaq-meet.vercel.app"
+                href="https://rwaq-meet.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 px-4 py-1.5 rounded-lg text-[10px] font-semibold transition-colors"
@@ -208,7 +208,7 @@ export default function Founder() {
                 }}
                 transition={{ duration: 0.2 }}
               >
-                rawaq.app ↗
+                rwaq-meet.com ↗
               </motion.a>
             </div>
           </div>
