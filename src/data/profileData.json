@@ -136,6 +136,23 @@
   ],
   "projects": [
     {
+      "name": "KDeck — Desktop Control Surface",
+      "description": "Programmable phone-to-desktop control platform with a React Native deck app, Electron/NestJS desktop agent connected over WebSockets, custom actions and AI workflows, and a Next.js licensing portal.",
+      "technologies": [
+        "React Native",
+        "Expo",
+        "Electron",
+        "NestJS",
+        "WebSockets",
+        "Next.js",
+        "Supabase",
+        "Paymob",
+        "TypeScript"
+      ],
+      "link": "",
+      "live": "https://kdeck-stream.vercel.app"
+    },
+    {
       "name": "Exolex Firm SaaS Backend",
       "description": "Scalable backend system for a law firm built with NestJS and PostgreSQL. Designed using Domain-Driven Design (DDD) principles with clear separation of domain, application, and infrastructure layers.",
       "technologies": [
