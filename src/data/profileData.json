@@ -136,21 +136,50 @@
   ],
   "projects": [
     {
-      "name": "KDeck — Desktop Control Surface",
-      "description": "Programmable phone-to-desktop control platform with a React Native deck app, Electron/NestJS desktop agent connected over WebSockets, custom actions and AI workflows, and a Next.js licensing portal.",
+      "name": "KDeck",
+      "description": "KDeck turns an Android phone into a wireless trackpad, live screen viewer, and programmable shortcut deck for a Windows PC.",
+      "caseStudy": {
+        "role": "Owner & Developer",
+        "previewUrl": "https://kdeck.rwaq.app/#features",
+        "image": {
+          "src": "/projects/kdeck.png",
+          "alt": "KDeck product illustration showing a phone with shortcut tiles beside a Windows monitor",
+          "width": 1200,
+          "height": 630
+        },
+        "technicalHighlights": [
+          {
+            "title": "Android app",
+            "description": "React Native and Expo power the gesture trackpad, per-app audio mixer, and customizable deck. One tile can open an app, wait, and run a keyboard shortcut."
+          },
+          {
+            "title": "Windows agent and pairing",
+            "description": "An Electron tray app pairs phones over Wi-Fi with a short-lived QR code. A NestJS gateway receives commands over encrypted WebSockets and sends them to native input, media, and app controls."
+          },
+          {
+            "title": "Live video and remote access",
+            "description": "WebRTC streams the desktop display to the phone with direct touch and multi-monitor switching. For optional remote access, Cloudflare Durable Objects relay control messages and WebRTC signaling."
+          },
+          {
+            "title": "Web platform and distribution",
+            "description": "A Next.js app on Cloudflare Workers uses Neon Postgres for accounts and desktop license activation. The Windows agent is distributed through the Microsoft Store."
+          }
+        ]
+      },
       "technologies": [
         "React Native",
         "Expo",
         "Electron",
         "NestJS",
         "WebSockets",
+        "WebRTC",
         "Next.js",
-        "Supabase",
-        "Paymob",
+        "Cloudflare Workers",
+        "Neon Postgres",
         "TypeScript"
       ],
       "link": "",
-      "live": "https://kdeck-stream.vercel.app"
+      "live": "https://kdeck.rwaq.app"
     },
     {
       "name": "Exolex Firm SaaS Backend",

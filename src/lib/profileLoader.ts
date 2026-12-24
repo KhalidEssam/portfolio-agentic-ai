@@ -57,10 +57,19 @@ ${data.experience
 
 PROJECTS:
 ${data.projects
-  .map(
-    (proj) =>
-      `- ${proj.name}: ${proj.description}\n  Tech: ${proj.technologies.join(", ")}${proj.link ? `\n  Repo: ${proj.link}` : ""}${proj.live ? `\n  Live: ${proj.live}` : ""}`
-  )
+  .map((proj) => {
+    const lines = [`- ${proj.name}: ${proj.description}`];
+    if (proj.caseStudy) {
+      lines.push(`  Role: ${proj.caseStudy.role}`);
+      for (const { title, description } of proj.caseStudy.technicalHighlights) {
+        lines.push(`  ${title}: ${description}`);
+      }
+    }
+    lines.push(`  Tech: ${proj.technologies.join(", ")}`);
+    if (proj.link) lines.push(`  Repo: ${proj.link}`);
+    if (proj.live) lines.push(`  Live: ${proj.live}`);
+    return lines.join("\n");
+  })
   .join("\n\n")}
 
 EDUCATION:
