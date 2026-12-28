@@ -1,41 +1,18 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef, ReactNode } from "react";
-import { fadeUp, fadeLeft, fadeRight, scaleIn, SPRING } from "@/lib/animations";
-import { Variants } from "framer-motion";
+import { motion } from "motion/react";
 
-const VARIANTS: Record<string, Variants> = {
-  up:    fadeUp,
-  left:  fadeLeft,
-  right: fadeRight,
-  scale: scaleIn,
-};
-
-interface Props {
-  children: ReactNode;
-  delay?: number;
-  direction?: "up" | "left" | "right" | "scale";
+export default function AnimatedSection({ children, className }: {
+  children: React.ReactNode;
   className?: string;
-}
-
-export default function AnimatedSection({
-  children,
-  delay = 0,
-  direction = "up",
-  className,
-}: Props) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px 0px" });
-
+}) {
   return (
     <motion.div
-      ref={ref}
-      variants={VARIANTS[direction]}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      transition={{ ...SPRING, delay }}
       className={className}
+      initial={{ y: 14, opacity: 0.7 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

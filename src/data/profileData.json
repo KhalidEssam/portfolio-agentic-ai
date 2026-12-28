@@ -3,7 +3,7 @@
     "name": "Khaled Esam",
     "title": "Full-Stack Developer & AI Enthusiast",
     "summary": "Passionate full-stack developer with 4+ years of experience building scalable web applications and AI-powered solutions. I specialize in modern JavaScript/TypeScript ecosystems and have a strong interest in machine learning and natural language processing. I thrive on solving complex problems and delivering clean, maintainable code.",
-    "location": "Cairo, Egy",
+    "location": "Cairo, Egypt",
     "email": "khaledesam384@gmail.com",
     "phone": "+201555068174",
     "website": "https://khaled-developer.vercel.app",
@@ -76,9 +76,9 @@
     {
       "company": "Business Mind Consult (BMC)",
       "role": "Full-Stack Software Engineer (MERN)",
-      "period": "Jul 2025 - Present",
+      "period": "Jul 2025 - Jun 2026",
       "location": "Maadi, Egypt",
-      "description": "Design and implementation of scalable backend services using NestJS, along with responsive frontend development using React.js and TypeScript. Integrated Supabase for authentication, database management, and serverless backend capabilities.",
+      "description": "Designed and built backend services with NestJS and responsive interfaces with React and TypeScript. Integrated Supabase for authentication, database management and serverless functions.",
       "technologies": [
         "React",
         "TypeScript",
@@ -92,9 +92,9 @@
     {
       "company": "Excellence Solutions (EXOLN)",
       "role": "Backend Engineer (NestJS)",
-      "period": "Aug 2025 - Present",
+      "period": "Aug 2025 - May 2026",
       "location": "Remote — Riyadh, Saudi Arabia",
-      "description": "Architecting backend services for an enterprise platform using NestJS. Developing secure REST APIs with authentication, authorization, and role-based access control.",
+      "description": "Designed backend services for an enterprise platform using NestJS. Built REST APIs with authentication, authorization and role-based access control.",
       "technologies": [
         "Node.js",
         "NestJS",
@@ -136,8 +136,33 @@
   ],
   "projects": [
     {
+      "name": "Rwaq Meet",
+      "description": "People across Egypt use Rwaq Meet to find local events, book tickets and join communities. Hosts can set ticket prices, track sales and scan QR tickets at the door.",
+      "preview": "/projects/rwaq-meet.jpg",
+      "role": "Founder & Solo Developer",
+      "technologies": [
+        "Next.js",
+        "React Native",
+        "Supabase",
+        "PostgreSQL",
+        "Redis",
+        "TypeScript"
+      ],
+      "link": "",
+      "live": "https://rwaq-meet.com"
+    },
+    {
+      "name": "Rwaq Falak",
+      "description": "The software studio behind Rwaq Meet, KDeck and Youta. Its website showcases the studio’s products and client work, and lets prospective clients book a call about a website or app.",
+      "preview": "/projects/rwaq-falak.jpg",
+      "technologies": [],
+      "link": "",
+      "live": "https://rwaq.app"
+    },
+    {
       "name": "KDeck",
-      "description": "KDeck turns an Android phone into a wireless trackpad, live screen viewer, and programmable shortcut deck for a Windows PC.",
+      "description": "KDeck turns an Android phone into a wireless trackpad for Windows. A desktop license adds live screen control and a custom deck that can launch an app and run a shortcut with one tap.",
+      "preview": "/projects/kdeck.jpg",
       "caseStudy": {
         "role": "Owner & Developer",
         "previewUrl": "https://kdeck.rwaq.app/#features",
@@ -180,6 +205,14 @@
       ],
       "link": "",
       "live": "https://kdeck.rwaq.app"
+    },
+    {
+      "name": "Youta",
+      "description": "A digital bouquet studio where you can arrange flowers, rotate the bouquet in 3D and fine-tune individual blooms. Preview the finished arrangement and send it as a gift.",
+      "preview": "/projects/youta.jpg",
+      "technologies": [],
+      "link": "",
+      "live": "https://youta.rwaq.app"
     },
     {
       "name": "Exolex Firm SaaS Backend",

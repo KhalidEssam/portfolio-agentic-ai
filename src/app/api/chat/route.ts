@@ -1,9 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { getProfileData, buildSystemPrompt } from "@/lib/profileLoader";
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-console.log("GEMINI_MODEL:", GEMINI_MODEL);
 // Simple in-memory rate limiter
 const rateLimit = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT_WINDOW = 60_000; // 1 minute
@@ -51,7 +50,6 @@ export async function POST(request: NextRequest) {
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
-    console.log("GEMINI_API_KEY:", apiKey);
     if (!apiKey) {
       return NextResponse.json(
         { error: "AI service is not configured." },
@@ -123,15 +121,14 @@ export async function POST(request: NextRequest) {
       ],
     };
 
-    const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+    const response = await fetch(GEMINI_API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(geminiPayload),
     });
 
     if (!response.ok) {
-      const errorData = await response.text();
-      console.error("Gemini API error:", response.status, errorData);
+      console.error("Gemini API error", response.status);
       return NextResponse.json(
         { error: "Failed to get a response from AI. Please try again." },
         { status: 502 },

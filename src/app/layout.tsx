@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/onest";
 import "./globals.css";
 import profileData from "@/data/profileData.json";
 

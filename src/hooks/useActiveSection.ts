@@ -2,25 +2,26 @@
 
 import { useState, useEffect } from "react";
 
-const SECTION_IDS = ["hero", "about", "rawaq", "skills", "projects", "experience", "contact"];
-
-export function useActiveSection(): string {
+export function useActiveSection() {
   const [active, setActive] = useState("hero");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY + 120;
-      let current = SECTION_IDS[0];
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollY) current = id;
-      }
-      setActive(current);
+    const sections = document.querySelectorAll<HTMLElement>("main > section[id]");
+    const update = () => {
+      let current = "hero";
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 122) current = section.id;
+      });
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(atEnd ? "contact" : current);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return active;

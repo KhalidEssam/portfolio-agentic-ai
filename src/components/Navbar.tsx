@@ -1,131 +1,67 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { HiMenu, HiX } from "react-icons/hi";
-import profileData from "@/data/profileData.json";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useScroll } from "motion/react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
-const NAV_LINKS = [
-  { href: "#about",      label: "About",      id: "about"      },
-  { href: "#rawaq",      label: "Rawaq",       id: "rawaq"      },
-  { href: "#skills",     label: "Skills",      id: "skills"     },
-  { href: "#projects",   label: "Projects",    id: "projects"   },
-  { href: "#experience", label: "Experience",  id: "experience" },
-  { href: "#contact",    label: "Contact",     id: "contact"    },
+const links = [
+  ["hero", "Home"], ["projects", "Projects"], ["about", "About"],
+  ["rawaq", "Rwaq"], ["skills", "Skills"], ["experience", "Experience"],
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen]     = useState(false);
-  const activeSection           = useActiveSection();
+  const active = useActiveSection();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { scrollYProgress } = useScroll();
+  const close = () => setOpen(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  function navLinks(mobile = false) {
+    return links.map(([id, label]) => (
+      <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+        {label}
+        {!mobile && id === active && (
+          <motion.span layoutId="active-link" className="nav-mark"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }} />
+        )}
+      </a>
+    ));
+  }
 
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled ? "rgba(8,8,8,0.92)" : "rgba(8,8,8,0.60)",
-        backdropFilter: "blur(16px)",
-        borderBottom: "1px solid rgba(255,255,255,0.07)",
-      }}
-    >
-      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#hero" className="text-base font-black text-white tracking-tight">
-          {profileData.personal.name.split(" ")[0]}
-          <span style={{ color: "#00ff88" }}>.</span>
+    <nav className="site-nav" aria-label="Main" onClick={e => {
+      if (e.target instanceof Element && e.target.closest("a")) close();
+    }} onKeyDown={e => {
+      if (e.key === "Escape" && open) { close(); toggle.current?.focus(); }
+    }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
+      <div className="shell nav-row">
+        <a href="#hero" className="brand" aria-label="Khaled Esam home">
+          <svg viewBox="0 0 38 36" width="36" height="34" aria-hidden="true" fill="currentColor">
+            <path d="M4 2H12V15L25 2H36L4 34Z" />
+            <path d="M15 25L21 19L36 34H25Z" fill="var(--mint)" />
+          </svg>
+          Khaled<span>.</span>
         </a>
-
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-6">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative text-xs font-medium pb-0.5 transition-colors duration-200"
-              style={{ color: activeSection === link.id ? "#ffffff" : "#64748b" }}
-            >
-              {link.label}
-              {activeSection === link.id && (
-                <motion.span
-                  layoutId="nav-underline"
-                  className="absolute inset-x-0 -bottom-0.5 h-px rounded-full"
-                  style={{ background: "linear-gradient(90deg,#00ff88,transparent)" }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                />
-              )}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="text-xs font-bold px-4 py-1.5 rounded-lg transition-all duration-200 hover:-translate-y-0.5"
-            style={{ background: "#00ff88", color: "#080808" }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                "0 6px 20px rgba(0,255,136,0.30)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.boxShadow = "none";
-            }}
-          >
-            Hire Me
-          </a>
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setIsOpen((v) => !v)}
-          className="md:hidden p-2 rounded-lg text-gray-400 hover:text-white transition-colors"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <HiX className="text-xl" /> : <HiMenu className="text-xl" />}
+        <div className="nav-links">{navLinks()}</div>
+        <a className="button nav-contact" href="#contact">
+          Let’s talk <FiArrowUpRight />
+        </a>
+        <button type="button" ref={toggle} className="nav-toggle" onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-links">
+          {open ? <FiX /> : <FiMenu />}
         </button>
       </div>
-
-      {/* Mobile menu */}
       <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
-          >
-            <div className="px-4 py-2 flex flex-col">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="py-3 text-sm font-medium border-b transition-colors"
-                  style={{
-                    color: activeSection === link.id ? "#00ff88" : "#64748b",
-                    borderColor: "rgba(255,255,255,0.05)",
-                  }}
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="#contact"
-                onClick={() => setIsOpen(false)}
-                className="mt-3 mb-2 py-2.5 text-center text-xs font-bold rounded-lg"
-                style={{ background: "#00ff88", color: "#080808" }}
-              >
-                Hire Me
-              </a>
-            </div>
+        {open && (
+          <motion.div id="mobile-links" className="mobile-links" key="menu"
+            initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
+            {navLinks(true)}
           </motion.div>
         )}
       </AnimatePresence>
+      <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
     </nav>
   );
 }

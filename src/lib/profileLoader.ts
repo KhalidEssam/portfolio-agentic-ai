@@ -59,13 +59,14 @@ PROJECTS:
 ${data.projects
   .map((proj) => {
     const lines = [`- ${proj.name}: ${proj.description}`];
+    if (proj.role) lines.push(`  Role: ${proj.role}`);
     if (proj.caseStudy) {
       lines.push(`  Role: ${proj.caseStudy.role}`);
       for (const { title, description } of proj.caseStudy.technicalHighlights) {
         lines.push(`  ${title}: ${description}`);
       }
     }
-    lines.push(`  Tech: ${proj.technologies.join(", ")}`);
+    if (proj.technologies.length) lines.push(`  Tech: ${proj.technologies.join(", ")}`);
     if (proj.link) lines.push(`  Repo: ${proj.link}`);
     if (proj.live) lines.push(`  Live: ${proj.live}`);
     return lines.join("\n");
