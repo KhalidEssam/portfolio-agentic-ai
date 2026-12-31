@@ -6,23 +6,43 @@ import { TbRobotFace } from "react-icons/tb";
 import { AnimatePresence, motion } from "motion/react";
 import { IoSend } from "react-icons/io5";
 import ReactMarkdown from "react-markdown";
+import { useArabic } from "@/hooks/useArabic";
 
 interface Message {
   id: number;
   role: "user" | "assistant";
   content: string;
+  language?: "ar" | "en";
+  error?: "busy" | "unavailable";
 }
 
-const WELCOME_MESSAGE: Message = {
-  id: 0,
-  role: "assistant",
-  content:
-    "Hi, I’m Khaled’s AI assistant. What would you like to know about his work, experience or availability?",
+const copy = {
+  en: {
+    title: "Khaled’s AI assistant", open: "Open chat", close: "Close chat", clear: "Clear chat",
+    launch: "Ask my AI", send: "Send message", input: "Message", placeholder: "Ask about Khaled…",
+    welcome: "Hi, I’m Khaled’s AI assistant. What would you like to know about his work, experience or availability?",
+    prompts: ["What did Khaled build at Rwaq Meet?", "Tell me about his backend work.", "Is he available for a project?"],
+    busy: "Too many requests. Please try again in a minute.",
+    unavailable: "I couldn’t get a reply. Please try again.",
+    loading: "Preparing a reply…",
+  },
+  ar: {
+    title: "مساعد خالد الذكي", open: "فتح المحادثة", close: "إغلاق المحادثة", clear: "مسح المحادثة",
+    launch: "اسأل مساعدي", send: "إرسال الرسالة", input: "رسالتك", placeholder: "اسألني عن خالد…",
+    welcome: "أهلًا، أنا مساعد خالد الذكي. ماذا تحب أن تعرف عن مشاريعه أو خبراته أو مدى تفرّغه للعمل؟",
+    prompts: ["ماذا طوّر خالد في رواق ميت؟", "ما خبرته في تطوير الأنظمة الخلفية؟", "هل خالد متاح لمشروع جديد؟"],
+    busy: "وصلت طلبات كثيرة. حاول مرة أخرى بعد دقيقة.",
+    unavailable: "تعذّر الحصول على رد. حاول مرة أخرى.",
+    loading: "أُعدّ الرد…",
+  },
 };
 
 export default function ChatWidget() {
+  const ar = useArabic();
+  const language = ar ? "ar" : "en";
+  const t = copy[language];
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -43,7 +63,7 @@ export default function ChatWidget() {
   }, []);
 
   useEffect(() => {
-    if (isOpen && messages.length > 1) messagesEndRef.current?.scrollIntoView({ block: "nearest" });
+    if (isOpen && messages.length) messagesEndRef.current?.scrollIntoView({ block: "nearest" });
   }, [isOpen, messages.length]);
 
   useEffect(() => {
@@ -75,34 +95,34 @@ export default function ChatWidget() {
 
     try {
       const conversationMessages = updatedMessages
-        .filter((m) => m !== WELCOME_MESSAGE)
+        .filter((m) => !m.error)
         .map((m) => ({ role: m.role, content: m.content }));
 
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: conversationMessages }),
+        body: JSON.stringify({ messages: conversationMessages, language }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Failed to get response");
+        setMessages(prev => [...prev, { id: replyId, role: "assistant", content: "", error: res.status === 429 ? "busy" : "unavailable" }]);
+        return;
       }
 
       setMessages((prev) => [
         ...prev,
-        { id: replyId, role: "assistant", content: data.reply },
+        { id: replyId, role: "assistant", content: data.reply, language },
       ]);
-    } catch (error) {
-      const errMsg =
-        error instanceof Error ? error.message : "Something went wrong";
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
           id: replyId,
           role: "assistant",
-          content: `Sorry, I encountered an error: ${errMsg}. Please try again.`,
+          content: "",
+          error: "unavailable",
         },
       ]);
     } finally {
@@ -111,7 +131,7 @@ export default function ChatWidget() {
   };
 
   const clearChat = () => {
-    setMessages([WELCOME_MESSAGE]);
+    setMessages([]);
     setInput("");
   };
 
@@ -125,11 +145,11 @@ export default function ChatWidget() {
           setIsOpen(!isOpen);
         }}
         className="chat-launch"
-        aria-label={isOpen ? "Close chat" : "Open chat"}
+        aria-label={isOpen ? t.close : t.open}
         aria-expanded={isOpen}
       >
         {isOpen ? <HiX /> : <TbRobotFace />}
-        {!isOpen && <span>Ask my AI</span>}
+        {!isOpen && <span>{t.launch}</span>}
       </button>
 
       <AnimatePresence>
@@ -137,21 +157,21 @@ export default function ChatWidget() {
           <motion.div
             key="chat"
             role="region"
-            aria-label="Chat with Khaled’s AI assistant"
+            aria-label={t.title}
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }}
             className="chat-panel"
           >
             <div className="chat-header">
               <TbRobotFace size={26} aria-hidden="true" />
-              <h3>Khaled’s AI assistant</h3>
+              <h3>{t.title}</h3>
               <button
                 type="button"
                 onClick={clearChat}
                 disabled={isLoading}
                 className="p-2 rounded-lg hover:bg-black/10 disabled:opacity-50"
-                aria-label="Clear chat"
-                title="Clear chat"
+                aria-label={t.clear}
+                title={t.clear}
               >
                 <HiTrash className="text-lg" />
               </button>
@@ -159,6 +179,7 @@ export default function ChatWidget() {
 
             {/* Messages */}
             <div role="log" className="flex-1 overflow-y-auto [overflow-wrap:anywhere] px-4 py-3 space-y-3">
+              <p className="max-w-[85%] rounded-2xl rounded-es-md px-4 py-2.5 text-sm leading-relaxed bg-dark-card text-[var(--heading)]">{t.welcome}</p>
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -166,24 +187,25 @@ export default function ChatWidget() {
                 >
                   <div
                     className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${msg.role === "user"
-                        ? "bg-[var(--mint)] text-[var(--ink)] rounded-br-md"
-                        : "bg-dark-card text-[var(--heading)] rounded-bl-md"
+                        ? "bg-[var(--mint)] text-[var(--ink)] rounded-ee-md"
+                        : "bg-dark-card text-[var(--heading)] rounded-es-md"
                       }`}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="prose prose-sm dark:prose-invert max-w-none [&>p]:mb-1 [&>p:last-child]:mb-0 [&>ul]:mb-1 [&>ol]:mb-1">
-                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                      <div lang={msg.language} dir={msg.language && (msg.language === "ar" ? "rtl" : "ltr")}
+                        className="prose prose-sm dark:prose-invert max-w-none [&>p]:mb-1 [&>p:last-child]:mb-0 [&>ul]:mb-1 [&>ol]:mb-1">
+                        <ReactMarkdown>{msg.error ? t[msg.error] : msg.content}</ReactMarkdown>
                       </div>
                     ) : (
-                      msg.content
+                      <p dir="auto">{msg.content}</p>
                     )}
                   </div>
                 </div>
               ))}
 
-              {messages.length === 1 && (
+              {messages.length === 0 && (
                 <div className="chat-prompts">
-                  {["What did Khaled build at Rwaq Meet?", "Tell me about his backend work.", "Is he available for a project?"].map(question => (
+                  {t.prompts.map(question => (
                     <button key={question} type="button" onClick={() => {
                       setInput(question);
                       inputRef.current?.focus();
@@ -194,7 +216,8 @@ export default function ChatWidget() {
 
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-dark-card rounded-2xl rounded-bl-md px-4 py-3">
+                  <div className="bg-dark-card rounded-2xl rounded-es-md px-4 py-3">
+                    <span className="sr-only">{t.loading}</span>
                     <div className="flex gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-gray-400 animate-bounce [animation-delay:-0.3s]" />
                       <span className="w-2 h-2 rounded-full bg-gray-400 animate-bounce [animation-delay:-0.15s]" />
@@ -218,8 +241,9 @@ export default function ChatWidget() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about Khaled…"
-                  aria-label="Message" className="min-w-0 flex-1 bg-dark-card text-[var(--heading)] rounded-full px-4 py-2.5 outline-none focus:ring-2 focus:ring-[var(--accent)] placeholder:text-[var(--muted)]"
+                  dir={input ? "auto" : undefined}
+                  placeholder={t.placeholder}
+                  aria-label={t.input} className="min-w-0 flex-1 bg-dark-card text-[var(--heading)] rounded-full px-4 py-2.5 outline-none focus:ring-2 focus:ring-[var(--accent)] placeholder:text-[var(--muted)]"
                   disabled={isLoading}
                   maxLength={2000}
                 />
@@ -227,7 +251,7 @@ export default function ChatWidget() {
                   type="submit"
                   disabled={isLoading || !input.trim()}
                   className="w-10 h-10 rounded-full bg-primary-500 text-[var(--ink)] flex items-center justify-center hover:bg-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
-                  aria-label="Send message"
+                  aria-label={t.send}
                 >
                   <IoSend className="text-lg" />
                 </button>

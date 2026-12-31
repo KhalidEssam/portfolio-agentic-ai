@@ -1,3 +1,6 @@
+"use client";
+
+import { useArabic } from "@/hooks/useArabic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -11,9 +14,10 @@ import ChatWidget from "@/components/ChatWidget";
 import MotionProvider from "@/components/ui/MotionProvider";
 
 export default function Home() {
+  const ar = useArabic();
   return (
     <MotionProvider>
-      <a className="skip-link" href="#projects">Skip to projects</a>
+      <a className="skip-link" href="#projects">{ar ? "انتقل إلى المشاريع" : "Skip to projects"}</a>
       <Navbar />
       <main>
         <Hero />

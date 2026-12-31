@@ -7,7 +7,7 @@
 .art {
   --cut: 54% 0, 55% 11%, 57.5% 14%, 57.5% 24%, 62% 26%, 67% 33%, 68.5% 39%, 71.5% 41%, 71.8% 46.5%, 75% 48%, 79% 46%, 83% 48.5%, 100% 48.5%;
   width: 94%;
-  margin-left: -2%;
+  margin-inline-start: -2%;
   position: relative;
   margin-top: clamp(56px, 11cqw, 66px);
   user-select: none;
@@ -55,14 +55,14 @@
 }
 .question {
   --bubble: #fff5df;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   rotate: -3deg;
   transform-origin: 75% bottom;
 }
 .reply {
   --bubble: var(--mint);
-  right: -3%;
+  inset-inline-end: -3%;
   top: 54%;
   rotate: 3deg;
   transform-origin: 56% top;
@@ -73,14 +73,14 @@
   position: absolute;
   width: 1.2em;
   height: 1.2em;
-  right: 25%;
+  inset-inline-end: 25%;
   background: var(--bubble);
   border: 2px solid var(--outline);
   clip-path: polygon(0 100%,100% 0,100% 100%);
   transform: skewX(25deg) rotate(45deg);
 }
 .question .bubble::after { top: calc(100% - .68em); }
-.reply .bubble::after { bottom: calc(100% - .68em); right: 36%; transform: skewX(30deg) rotate(225deg); }
+.reply .bubble::after { bottom: calc(100% - .68em); inset-inline-end: 36%; transform: skewX(30deg) rotate(225deg); }
 .reply strong {
   color: inherit;
   background: var(--violet);
@@ -134,11 +134,19 @@
 @container (max-width: 450px) {
   .art { margin-top: 56px; width: 98%; }
   .bubble { padding-inline: .85em; }
-  .reply { top: 53%; right: -5%; text-align: center; }
+  .reply { top: 53%; inset-inline-end: -5%; text-align: center; }
   .reply .bubble { min-width: 8em; border-radius: 1.6em; }
   .reply br { display: block; }
   .controls { gap: 3px; }
 }
+
+.scene:dir(rtl) .art { transform: scaleX(-1); }
+.scene:dir(rtl) .bubble { line-height: 1.55; letter-spacing: normal; padding-block: .5em; }
+.scene:dir(rtl) .question { rotate: 3deg; transform-origin: 25% bottom; inset-inline-start: 7%; }
+.scene:dir(rtl) .reply { rotate: -3deg; transform-origin: 44% top; inset-inline-end: 1%; }
+.scene:dir(rtl) .question .bubble::after { transform: skewX(-25deg) rotate(45deg); }
+.scene:dir(rtl) .reply .bubble::after { transform: skewX(-30deg) rotate(225deg); }
+.scene:dir(rtl) .reply svg { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: no-preference) {
   .assistant { animation: hoverBot 3.6s ease-in-out infinite; }

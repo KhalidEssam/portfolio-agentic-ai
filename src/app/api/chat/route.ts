@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { messages } = body;
+    const { messages, language } = body;
 
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
     }
 
     const profileData = getProfileData();
-    const systemPrompt = buildSystemPrompt(profileData);
+    const systemPrompt = buildSystemPrompt(profileData, language === "ar" ? "ar" : "en");
 
     // Convert messages to Gemini format
     const geminiContents = messages.map(
@@ -136,9 +136,10 @@ export async function POST(request: NextRequest) {
     }
 
     const data = await response.json();
-    const reply =
-      data.candidates?.[0]?.content?.parts?.[0]?.text ??
-      "I'm sorry, I couldn't generate a response. Please try again.";
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!reply?.trim()) {
+      return NextResponse.json({ error: "Empty AI response." }, { status: 502 });
+    }
 
     return NextResponse.json({ reply });
   } catch (error) {

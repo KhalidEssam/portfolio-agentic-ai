@@ -9,7 +9,9 @@
     "lint": "biome lint src"
   },
   "dependencies": {
+    "@fontsource-variable/alexandria": "^6.0.2",
     "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource-variable/readex-pro": "^6.0.2",
     "@fontsource/calistoga": "^6.0.2",
     "motion": "^15.0.3",
     "next": "^16.5.3",

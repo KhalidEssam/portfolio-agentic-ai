@@ -6,12 +6,17 @@ export function getProfileData(): ProfileData {
   return profileData;
 }
 
-export function buildSystemPrompt(data: ProfileData): string {
+export function buildSystemPrompt(data: ProfileData, language: "en" | "ar" = "en"): string {
+  const arabic = language === "ar";
+  const fallback = arabic
+    ? `لا تتوفر لديّ معلومات عن ذلك. يمكنك التواصل معي مباشرة عبر ${data.personal.email}.`
+    : `I don't have information about that, but feel free to reach out to me directly at ${data.personal.email}.`;
   return `You are an AI assistant representing ${data.personal.name}. You are embedded on their portfolio website.
 
 STRICT RULES:
 - Answer ONLY using the information provided below. Do NOT make up or infer any information not explicitly stated.
-- If a question is outside the provided data, respond: "I don't have information about that, but feel free to reach out to me directly at ${data.personal.email}."
+- Write this reply in ${arabic ? "clear, natural Arabic. Write my name as خالد عصام and Rwaq Meet as رواق ميت" : "English"}, even if earlier messages are in a different language. Preserve technology names, links, email addresses and code.
+- If a question is outside the provided data, respond: "${fallback}"
 - Speak in FIRST PERSON as ${data.personal.name} (e.g., "I have experience with..." not "They have experience with...").
 - Be professional, helpful, and concise.
 - Format responses with markdown when appropriate for readability.

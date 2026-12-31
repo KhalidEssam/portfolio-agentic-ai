@@ -5,27 +5,35 @@ import { useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import profile from "@/data/profileData.json";
 import KDeckStack, { levels } from "./KDeckStack";
+import { useArabic } from "@/hooks/useArabic";
 
 const project = profile.projects.find(item => item.name === "KDeck");
 const layers = [
   {
     name: "Android app",
+    arName: "تطبيق أندرويد",
+    arDetail: "بلمسة على أحد الاختصارات، يرسل تطبيق React Native أمرًا من هاتفك إلى الحاسوب.",
     tools: "React Native",
     detail: "A tap on a shortcut tile sends a command from the React Native app to your PC.",
   },
   {
     name: "Gateway",
+    arName: "البوابة",
+    arDetail: "تستقبل بوابة NestJS الأمر من الهاتف المقترن عبر اتصال WebSocket مشفّر.",
     tools: "NestJS",
     detail: "NestJS receives the command over an encrypted WebSocket from the paired phone.",
   },
   {
     name: "Windows agent",
+    arName: "برنامج ويندوز",
+    arDetail: "يطلب برنامج Electron من ويندوز فتح تطبيق أو تنفيذ اختصار أو إيقاف الموسيقى مؤقتًا.",
     tools: "Electron",
     detail: "The Electron agent asks Windows to open an app, run a shortcut or pause a song.",
   },
 ];
 
 export default function KDeckDiagram() {
+  const ar = useArabic();
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
@@ -38,7 +46,7 @@ export default function KDeckDiagram() {
   const light = useMotionTemplate`radial-gradient(circle at ${dx}% ${dy}%, #55ffd02e, transparent 34%)`;
 
   return (
-    <figure className="kdeck-diagram" aria-label="KDeck architecture" onKeyDown={event => {
+    <figure className="kdeck-diagram" aria-label={ar ? "بنية نظام KDeck" : "KDeck architecture"} onKeyDown={event => {
       if (event.key === "Escape") {
         setPinned(null);
         setHovered(null);
@@ -73,8 +81,8 @@ export default function KDeckDiagram() {
           >
             <span className="layer-surface" />
             <span className="layer-label">
-              {layer.name}
-              <span>{layer.tools}</span>
+              {ar ? layer.arName : layer.name}
+              <span dir="ltr">{layer.tools}</span>
             </span>
           </button>
         ))}
@@ -86,9 +94,10 @@ export default function KDeckDiagram() {
         <div id="layer-detail" aria-live="polite" aria-atomic="true">
           <motion.p key={active ?? "idle"} initial={{ opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: .18 }}>
-            {active === null
-              ? <><span className="hover-hint">Hover over</span><span className="tap-hint">Tap</span> a layer to see how an Android phone controls a Windows PC.</>
-              : layers[active].detail}
+            {active === null ? (
+              ar ? <>اختر طبقة لترى كيف يتحكم هاتف أندرويد بحاسوب يعمل بنظام ويندوز.</>
+                : <><span className="hover-hint">Hover over</span><span className="tap-hint">Tap</span> a layer to see how an Android phone controls a Windows PC.</>
+            ) : ar ? layers[active].arDetail : layers[active].detail}
           </motion.p>
         </div>
       </figcaption>

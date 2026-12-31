@@ -1,5 +1,6 @@
 "use client";
 
+import { useArabic } from "@/hooks/useArabic";
 import { useInView, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -8,19 +9,35 @@ import illustration from "@/data/khaled-assistant.png";
 import styles from "./HeroConversation.module.css";
 
 const exchanges = [
-  { question: "Where should we start?", reply: "Start with", topic: "Rwaq Meet", href: "#rawaq" },
-  { question: "A phone as a trackpad?", reply: "Yep, that’s", topic: "KDeck", href: "#kdeck" },
-  { question: "What do I build with?", reply: "Here’s your", topic: "tech stack", href: "#skills" },
-  { question: "Can you take questions?", reply: "Ask me about", topic: "Khaled", href: null },
+  {
+    href: "#rawaq",
+    en: { question: "Where should we start?", reply: "Start with", topic: "Rwaq Meet" },
+    ar: { question: "نبدأ بإيه؟", reply: "نبدأ مع", topic: "رواق ميت" },
+  },
+  {
+    href: "#kdeck",
+    en: { question: "A phone as a trackpad?", reply: "Yep, that’s", topic: "KDeck" },
+    ar: { question: "الموبايل بدل الماوس؟", reply: "آه، مع", topic: "KDeck" },
+  },
+  {
+    href: "#skills",
+    en: { question: "What do I build with?", reply: "Here’s your", topic: "tech stack" },
+    ar: { question: "بستخدم إيه في شغلي؟", reply: "دي أهم", topic: "التقنيات" },
+  },
+  {
+    href: null,
+    en: { question: "Can you take questions?", reply: "Ask me about", topic: "Khaled" },
+    ar: { question: "جاهز للأسئلة؟", reply: "اسألني عن", topic: "خالد" },
+  },
 ];
 
 const sizes = "(max-width: 760px) 85vw, (max-width: 1440px) 43vw, 600px";
 
-function Characters({ exchange }: { exchange: number }) {
+function Characters({ exchange, ar }: { exchange: number; ar: boolean }) {
   return (
     <div className={styles.art}>
       <Image src={illustration} className={styles.developer} sizes={sizes}
-        alt="Khaled coding alongside his waving AI assistant" loading="eager" fetchPriority="high" />
+        alt={ar ? "خالد يبرمج ومساعده الذكي يلوّح بجانبه" : "Khaled coding alongside his waving AI assistant"} loading="eager" fetchPriority="high" />
       <svg className={styles.blink} viewBox="0 0 1402 1122" aria-hidden="true">
         <path fill="#f7a65f" d="M451 238Q465 210 491 230L508 255 500 298 465 294Q449 270 451 238ZM530 260Q513 189 566 180Q610 176 613 257L553 283Z" />
         <path fill="none" stroke="#1a110e" strokeWidth="9" strokeLinecap="round"
@@ -45,6 +62,7 @@ function Characters({ exchange }: { exchange: number }) {
 }
 
 export default function HeroConversation() {
+  const ar = useArabic();
   const scene = useRef<HTMLElement>(null);
   const visible = useInView(scene, { amount: 0.35 });
   const reduced = useReducedMotion();
@@ -53,7 +71,9 @@ export default function HeroConversation() {
   const [index, setIndex] = useState(0);
   const autoplay = playing ?? !(visible && reduced);
   const running = autoplay && visible;
-  const { question, reply, topic, href } = exchanges[index];
+  const { href } = exchanges[index];
+  const { question, reply, topic } = exchanges[index][ar ? "ar" : "en"];
+  const nextLabel = ar ? "الحوار التالي" : "Next conversation";
 
   useEffect(() => {
     if (!running || reading) return;
@@ -74,17 +94,17 @@ export default function HeroConversation() {
   };
   const response = (
     <span className={styles.bubble} key={topic}>
-      {reply} <br /><strong>{topic}</strong> <FiArrowUpRight aria-hidden="true" />
+      {reply} <br /><strong><bdi>{topic}</bdi></strong> <FiArrowUpRight aria-hidden="true" />
     </span>
   );
 
   return (
     <figure className={`hero-illustration ${styles.scene}`} ref={scene}
-      aria-label="Khaled and his AI assistant" data-running={running}>
-      <Characters exchange={index} />
+      aria-label={ar ? "حوار خالد مع مساعده الذكي" : "Khaled and his AI assistant"} data-running={running}>
+      <Characters exchange={index} ar={ar} />
       <div className={styles.dialogue} aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
         <button type="button" className={styles.question} {...bubbleEvents} onClick={() => select(index + 1)}
-          aria-label={`Khaled asks, ${question} Next conversation`}>
+          aria-label={ar ? `خالد يسأل، ${question} ${nextLabel}` : `Khaled asks, ${question} ${nextLabel}`}>
           <span className={styles.bubble} key={question}>{question}</span>
         </button>
         {href ? (
@@ -97,19 +117,21 @@ export default function HeroConversation() {
         )}
       </div>
       <figcaption className={styles.controls}>
-        <button type="button" aria-label="Previous conversation" onClick={() => select(index - 1)}>
-          <FiArrowLeft />
+        <button type="button" aria-label={ar ? "الحوار السابق" : "Previous conversation"} onClick={() => select(index - 1)}>
+          {ar ? <FiArrowRight /> : <FiArrowLeft />}
         </button>
         <div className={styles.dots}>
           {exchanges.map((item, i) => (
-            <button type="button" key={item.topic} aria-label={`Conversation ${i + 1} of ${exchanges.length}, ${item.topic}`}
+            <button type="button" key={item.en.topic} aria-label={ar
+              ? `الحوار ${i + 1} من ${exchanges.length}، ${item.ar.topic}`
+              : `Conversation ${i + 1} of ${exchanges.length}, ${item.en.topic}`}
               aria-current={i === index ? "true" : undefined} onClick={() => select(i)} />
           ))}
         </div>
-        <button type="button" aria-label="Next conversation" onClick={() => select(index + 1)}>
-          <FiArrowRight />
+        <button type="button" aria-label={nextLabel} onClick={() => select(index + 1)}>
+          {ar ? <FiArrowLeft /> : <FiArrowRight />}
         </button>
-        <button type="button" aria-label={autoplay ? "Pause conversations" : "Play conversations"}
+        <button type="button" aria-label={ar ? (autoplay ? "إيقاف الحوارات مؤقتًا" : "تشغيل الحوارات") : (autoplay ? "Pause conversations" : "Play conversations")}
           onClick={() => setPlaying(!autoplay)}>
           {autoplay ? <FiPause /> : <FiPlay />}
         </button>
