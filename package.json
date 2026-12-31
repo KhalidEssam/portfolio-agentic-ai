@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource/calistoga": "^6.0.2",
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "react": "^19.3.1",

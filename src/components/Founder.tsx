@@ -3,7 +3,8 @@ import profile from "@/data/profileData.json";
 import SectionHeader from "./ui/SectionHeader";
 
 export default function Founder() {
-  const meet = profile.projects.find(project => project.name === "Rwaq Meet")!;
+  const meet = profile.projects.find(project => project.name === "Rwaq Meet");
+  if (!meet) return null;
   return (
     <section id="rawaq" className="section shell">
       <SectionHeader index="03" label="Founder" title="Building Rwaq Meet" />

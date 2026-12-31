@@ -23,7 +23,7 @@ export default function About() {
           <dl className="facts">
             <div><dt>Looking for</dt><dd>{availability.preferredRoles.join(" · ")}</dd></div>
             <div><dt>Availability</dt><dd>Remote · {availability.noticePeriod}’ notice</dd></div>
-            <div><dt>Languages</dt><dd>{languages.map(l => l.language + " (" + l.proficiency.toLowerCase() + ")").join(" · ")}</dd></div>
+            <div><dt>Languages</dt><dd>{languages.map(l => `${l.language} (${l.proficiency.toLowerCase()})`).join(" · ")}</dd></div>
           </dl>
         </div>
       </div>

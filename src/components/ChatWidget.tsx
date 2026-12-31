@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import { HiX, HiTrash } from "react-icons/hi";
-import { HiOutlineSparkles } from "react-icons/hi2";
+import { TbRobotFace } from "react-icons/tb";
 import { AnimatePresence, motion } from "motion/react";
 import { IoSend } from "react-icons/io5";
 import ReactMarkdown from "react-markdown";
@@ -113,8 +113,8 @@ export default function ChatWidget() {
         aria-label={isOpen ? "Close chat" : "Open chat"}
         aria-expanded={isOpen}
       >
-        {isOpen ? <HiX /> : <HiOutlineSparkles />}
-        {!isOpen && <span>Ask AI</span>}
+        {isOpen ? <HiX /> : <TbRobotFace />}
+        {!isOpen && <span>Ask my AI</span>}
       </button>
 
       <AnimatePresence>
@@ -125,14 +125,16 @@ export default function ChatWidget() {
             aria-label="Chat with Khaled’s AI assistant"
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 h-[500px] max-h-[calc(100dvh-7rem)] bg-dark-bg rounded-2xl shadow-2xl border border-dark-border flex flex-col overflow-hidden"
+            className="chat-panel"
           >
-            <div className="flex items-center justify-between px-4 py-3 bg-dark-card text-white">
-              <h3 className="font-semibold text-base">Khaled’s AI assistant</h3>
+            <div className="chat-header">
+              <TbRobotFace size={26} aria-hidden="true" />
+              <h3>Khaled’s AI assistant</h3>
               <button
                 type="button"
                 onClick={clearChat}
-                className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+                disabled={isLoading}
+                className="p-2 rounded-lg hover:bg-black/10 disabled:opacity-50"
                 aria-label="Clear chat"
                 title="Clear chat"
               >
@@ -149,8 +151,8 @@ export default function ChatWidget() {
                 >
                   <div
                     className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${msg.role === "user"
-                        ? "bg-primary-500 text-dark-bg rounded-br-md"
-                        : "bg-gray-100 dark:bg-dark-card text-gray-800 dark:text-gray-200 rounded-bl-md"
+                        ? "bg-[var(--mint)] text-[var(--ink)] rounded-br-md"
+                        : "bg-dark-card text-[var(--heading)] rounded-bl-md"
                       }`}
                   >
                     {msg.role === "assistant" ? (
@@ -164,9 +166,20 @@ export default function ChatWidget() {
                 </div>
               ))}
 
+              {messages.length === 1 && (
+                <div className="chat-prompts">
+                  {["What did Khaled build at Rwaq Meet?", "Tell me about his backend work.", "Is he available for a project?"].map(question => (
+                    <button key={question} type="button" onClick={() => {
+                      setInput(question);
+                      inputRef.current?.focus();
+                    }}>{question}</button>
+                  ))}
+                </div>
+              )}
+
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-gray-100 dark:bg-dark-card rounded-2xl rounded-bl-md px-4 py-3">
+                  <div className="bg-dark-card rounded-2xl rounded-bl-md px-4 py-3">
                     <div className="flex gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-gray-400 animate-bounce [animation-delay:-0.3s]" />
                       <span className="w-2 h-2 rounded-full bg-gray-400 animate-bounce [animation-delay:-0.15s]" />
@@ -182,7 +195,7 @@ export default function ChatWidget() {
             {/* Input */}
             <form
               onSubmit={sendMessage}
-              className="px-3 py-3 border-t border-gray-100 dark:border-dark-border"
+              className="px-3 py-3 border-t border-dark-border"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -190,15 +203,15 @@ export default function ChatWidget() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask me anything..."
-                  aria-label="Message" className="min-w-0 flex-1 bg-gray-100 dark:bg-dark-card text-gray-900 dark:text-white rounded-full px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary-500 placeholder:text-gray-400"
+                  placeholder="Ask about Khaled…"
+                  aria-label="Message" className="min-w-0 flex-1 bg-dark-card text-[var(--heading)] rounded-full px-4 py-2.5 outline-none focus:ring-2 focus:ring-[var(--accent)] placeholder:text-[var(--muted)]"
                   disabled={isLoading}
                   maxLength={2000}
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="w-10 h-10 rounded-full bg-primary-500 text-dark-bg flex items-center justify-center hover:bg-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
+                  className="w-10 h-10 rounded-full bg-primary-500 text-[var(--ink)] flex items-center justify-center hover:bg-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
                   aria-label="Send message"
                 >
                   <IoSend className="text-lg" />

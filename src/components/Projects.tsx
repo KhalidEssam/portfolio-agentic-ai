@@ -3,6 +3,7 @@ import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 import profile from "@/data/profileData.json";
 import AnimatedSection from "./ui/AnimatedSection";
 import SectionHeader from "./ui/SectionHeader";
+import KDeckDiagram from "./KDeckDiagram";
 
 type Project = (typeof profile.projects)[number];
 
@@ -13,20 +14,27 @@ function CaseStudy({ project }: { project: Project }) {
   return (
     <details className="study">
       <summary>How I built {project.name} <FiPlus /></summary>
-      <p className="accent">{role}</p>
-      <Image {...image} sizes="(min-width: 760px) 520px, 90vw" className="my-5 rounded-xl" />
-      <dl>
-        {technicalHighlights.map(item => (
-          <div key={item.title} className="mb-5">
-            <dt className="font-medium text-white">{item.title}</dt>
-            <dd className="mt-1">{item.description}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="stack">{project.technologies.join(" · ")}</p>
-      <a className="text-link mt-4" href={previewUrl} target="_blank" rel="noopener noreferrer">
-        Explore the app preview <FiArrowUpRight />
-      </a>
+      <div className="study-content">
+        <div>
+          <p className="accent">{role}</p>
+          <Image {...image} sizes="(min-width: 760px) 520px, 90vw" className="my-5 rounded-xl" />
+          {project.name === "KDeck" && <KDeckDiagram />}
+        </div>
+        <div>
+          <dl>
+            {technicalHighlights.map(item => (
+              <div key={item.title} className="mb-5">
+                <dt className="font-semibold">{item.title}</dt>
+                <dd className="mt-1">{item.description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="stack">{project.technologies.join(" · ")}</p>
+          <a className="text-link mt-4" href={previewUrl} target="_blank" rel="noopener noreferrer">
+            Explore the app preview <FiArrowUpRight />
+          </a>
+        </div>
+      </div>
     </details>
   );
 }
@@ -37,22 +45,27 @@ export default function Projects() {
     <section id="projects" className="section shell">
       <SectionHeader index="01" label="Projects" title="Selected work" />
       <div className="work-grid">
-        {projects.filter(project => project.preview).map(project => (
+        {projects.map(project => project.preview && (
           <AnimatedSection key={project.name}>
             <article>
               <a className="project-link" href={project.live} target="_blank" rel="noopener noreferrer">
                 <div className="preview">
-                  <Image src={project.preview!} alt="" width={1440} height={900} unoptimized />
+                  <div className="browser-bar">
+                    <span aria-hidden="true" />
+                    {new URL(project.live).hostname}
+                  </div>
+                  <Image src={project.preview} alt="" width={1440} height={900} unoptimized />
                 </div>
                 <h3>{project.name} <FiArrowUpRight /></h3>
-                <p>{new URL(project.live).hostname}</p>
               </a>
               <p className="project-copy">{project.description}</p>
-              <CaseStudy project={project} />
             </article>
           </AnimatedSection>
         ))}
       </div>
+      {projects.filter(project => project.caseStudy).map(project => (
+        <CaseStudy key={project.name} project={project} />
+      ))}
       <h3 className="subheading">More projects</h3>
       {projects.filter(project => !project.preview).map(project => (
         <article className="split-row" key={project.name}>

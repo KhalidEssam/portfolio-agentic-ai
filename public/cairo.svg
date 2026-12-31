@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 144" preserveAspectRatio="none" fill="none" stroke="#50786a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    @media (prefers-color-scheme: light) {
+      svg { stroke: #78a58e; }
+      #star { fill: #8260a3; }
+      svg > g[fill] { fill: #edf6e9; }
+      svg > path[fill] { fill: #dfeee1; }
+    }
+  </style>
+  <defs>
+    <g id="star" fill="#acd6b9" stroke="none">
+      <path d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
+    </g>
+    <g id="cloud">
+      <path d="M0 19q1-11 16-9c4-15 26-13 29 1q14-4 15 8z"/>
+      <path d="M12 24h17m6 0h6"/>
+    </g>
+    <g id="minaret">
+      <path d="M0 0v-41l-3-5h4v-17l-2-4h3q-2-6 3-14 5 8 3 14h3l-2 4v17h4l-3 5V0Z"/>
+      <path d="M0-41h10M2-67h6M5-81v-7M5-56v6"/>
+    </g>
+    <g id="block">
+      <path d="M0 0v-25h17v-15h26v29h9v-20h34V0"/>
+      <path d="M24-40v-6h10v6M6-17v5m5-5v5m14-19v6m10-6v6m-10 7v6m10-6v6m26-11h16m-16 8h16"/>
+    </g>
+  </defs>
+  <g opacity=".72">
+    <use href="#cloud" x="34" y="12"/>
+    <use href="#cloud" transform="translate(344 48) scale(.7)"/>
+    <use href="#cloud" transform="translate(1015 32) scale(.87)"/>
+    <use href="#cloud" x="1370" y="42"/>
+    <use href="#star" x="276" y="32"/>
+    <use href="#star" x="553" y="54"/>
+    <use href="#star" x="848" y="76"/>
+    <use href="#star" x="1290" y="20"/>
+    <path d="M464 68q7-3 11 2 4-7 11-6m-41-13q6-3 10 2 3-6 9-6M937 49q6-3 10 2 3-6 9-6m15-11q6-3 10 2 3-6 9-6"/>
+  </g>
+  <g fill="#122b26">
+    <path d="M-8 117 64 61l76 60M64 61l18 54M158 119l108-57 90 68M266 62l23 57"/>
+    <path d="M43 118 163 26l118 93M163 26l35 87m-59-69 29-4m-40 12 24-3m-46 20 20-3"/>
+    <use href="#block" x="327" y="132"/>
+    <use href="#block" transform="translate(501 132) scale(-1 .7)"/>
+    <use href="#block" x="942" y="129"/>
+    <path d="M792 131v-17h20V96h22v23h12v-15h25v18h15V88h33v35h25v10"/>
+    <path d="M895 96h15m-15 8h15m-15 8h15"/>
+    <path d="M1116 126q6-34-3-86l-4-9h32l-4 9q-8 48-2 86Z"/>
+    <path d="M1125 31V5m-8 26v-7h16v7m-20 9h24m-21 6h18m-17 0 16 26-14 24 13 23m1-73-15 26 14 24-14 23"/>
+    <use href="#block" x="1030" y="138"/>
+    <use href="#block" x="1138" y="132"/>
+    <use href="#minaret" x="1232" y="131"/>
+    <use href="#minaret" x="1340" y="131"/>
+    <path d="M1257 133v-32h6c-3-13 6-27 26-37 19 10 29 24 26 37h6v32M1263 101h52m-26-37V53m-16 55v8m16-8v8m16-8v8"/>
+    <use href="#block" x="1366" y="138"/>
+    <use href="#block" x="1452" y="117"/>
+    <path d="M637 139v-31l-34 3 34-33v30l8-2-4-25 24 29-22-3m-48 8 81-3-10 14h-59Z"/>
+  </g>
+  <path fill="#172f29" d="M-5 90q56-14 113 13 95-23 219 11 92-7 192 10 130 2 226-2 198-10 299-2 89 7 170-11 98 23 179-4 45-15 115-9v60H-5Z"/>
+  <path d="M14 104q48-2 96 12m27-5q41-7 77 0m246 19 45 2m72 1h43m12 0h25m65-4 38-1m431-7 27-3m179-2q49-12 87-9"/>
+</svg>

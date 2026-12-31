@@ -25,7 +25,7 @@ const layers = [
   },
 ];
 
-export default function HeroArt() {
+export default function KDeckDiagram() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
@@ -38,7 +38,7 @@ export default function HeroArt() {
   const light = useMotionTemplate`radial-gradient(circle at ${dx}% ${dy}%, #55ffd02e, transparent 34%)`;
 
   return (
-    <figure className="hero-art" aria-label="KDeck architecture" onKeyDown={event => {
+    <figure className="kdeck-diagram" aria-label="KDeck architecture" onKeyDown={event => {
       if (event.key === "Escape") {
         setPinned(null);
         setHovered(null);

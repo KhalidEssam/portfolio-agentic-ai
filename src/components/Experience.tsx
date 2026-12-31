@@ -11,7 +11,7 @@ export default function Experience() {
           <p className={job.period.includes("Present") ? "accent" : ""}>{job.period}</p>
           <div>
             <h3>{job.role}</h3>
-            <p className="mt-1 mb-4 text-slate-200">{job.company} · {job.location}</p>
+            <p className="mt-1 mb-4 text-[var(--heading)]">{job.company} · {job.location}</p>
             <p>{job.description}</p>
             <p className="stack">{job.technologies.join(" · ")}</p>
           </div>
