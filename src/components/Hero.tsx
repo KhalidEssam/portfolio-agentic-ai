@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { FiArrowDown, FiArrowUpRight, FiMapPin } from "react-icons/fi";
-import illustration from "@/data/khaled-assistant.png";
 import profile from "@/data/profileData.json";
+import HeroConversation from "./HeroConversation";
 import Socials from "./ui/Socials";
 
 export default function Hero() {
@@ -25,11 +24,7 @@ export default function Hero() {
             <span className="location"><FiMapPin />{profile.personal.location}</span>
           </div>
         </div>
-        <div className="hero-illustration">
-          <Image src={illustration} alt="Khaled coding alongside his AI assistant"
-            sizes="(max-width: 760px) 85vw, (max-width: 1440px) 43vw, 600px"
-            loading="eager" fetchPriority="high" />
-        </div>
+        <HeroConversation />
       </div>
     </section>
   );

@@ -26,10 +26,21 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const nextMessageId = useRef(1);
+
+  useEffect(() => {
+    const openChat = (event: Event) => {
+      if (event.target instanceof HTMLElement) opener.current = event.target;
+      setIsOpen(true);
+      inputRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener("open-portfolio-chat", openChat);
+    return () => window.removeEventListener("open-portfolio-chat", openChat);
+  }, []);
 
   useEffect(() => {
     if (isOpen && messages.length > 1) messagesEndRef.current?.scrollIntoView({ block: "nearest" });
@@ -41,7 +52,8 @@ export default function ChatWidget() {
       const close = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
           setIsOpen(false);
-          trigger.current?.focus();
+          const previous = opener.current;
+          (previous?.isConnected ? previous : trigger.current)?.focus({ preventScroll: true });
         }
       };
       document.addEventListener("keydown", close);
@@ -108,7 +120,10 @@ export default function ChatWidget() {
       <button
         type="button"
         ref={trigger}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          opener.current = trigger.current;
+          setIsOpen(!isOpen);
+        }}
         className="chat-launch"
         aria-label={isOpen ? "Close chat" : "Open chat"}
         aria-expanded={isOpen}

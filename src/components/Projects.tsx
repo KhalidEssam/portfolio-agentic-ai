@@ -47,7 +47,7 @@ export default function Projects() {
       <div className="work-grid">
         {projects.map(project => project.preview && (
           <AnimatedSection key={project.name}>
-            <article>
+            <article className="scroll-mt-8" id={project.name === "KDeck" ? "kdeck" : undefined}>
               <a className="project-link" href={project.live} target="_blank" rel="noopener noreferrer">
                 <div className="preview">
                   <div className="browser-bar">
